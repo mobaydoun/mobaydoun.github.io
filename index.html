@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Free PDF Tools Online - No Upload, No Signup. Merge PDF, Split PDF, Compress PDF, Rotate PDF, Delete Pages, PDF to Images, Extract Text, Watermark PDF and more. 100% free, files never leave your device." />
+    <meta name="keywords" content="free pdf tools, merge pdf, split pdf, compress pdf, rotate pdf, delete pages from pdf, pdf to images, pdf to png, extract text from pdf, pdf to text, text to pdf, watermark pdf, jpg to pdf, images to pdf, add page numbers to pdf" />
+    <link rel="icon" href="data:," />
+    <title>Free PDF Tools Online - No Upload, No Signup | Merge, Split, Compress PDF Free</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f4f6; --surface: #ffffff; --surface-2: #ececf0; --ink: #17181c; --ink-2: #55565e; --line: #d9d9e0;
+        --accent: #d92c1c; --accent-ink: #ffffff; --accent-soft: #fdecea; --ok: #177245; --ok-bg: #e6f4ec; --err: #b3261e; --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #101114; --surface: #1a1b1f; --surface-2: #24252b; --ink: #f2f2f4; --ink-2: #a7a8b0; --line: #34353d; --accent: #ff5a47; --accent-ink: #1a0500; --accent-soft: #3a1d18; --ok: #4cc38a; --ok-bg: #123324; --err: #ff8a80; }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-sans-system, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+      header.top { padding: 10px 0 6px; text-align: center; }
+      h1 { font-size: clamp(1.85rem, 5vw, 2.6rem); line-height: 1.08; margin: 0; letter-spacing: -0.02em; font-weight: 800; }
+      h1 .red { color: var(--accent); }
+      .lede { color: var(--ink-2); margin: 12px auto 0; max-width: 72ch; font-size: 1.02rem; }
+      .trust-banner {
+        margin: 18px 0 14px; background: var(--ok); color: #fff; border-radius: var(--radius);
+        padding: 16px 18px; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,.08);
+      }
+      .trust-banner strong { display: block; font-size: 1.12rem; letter-spacing: -0.01em; }
+      .trust-banner span { display: block; opacity: .92; font-size: .93rem; margin-top: 3px; }
+      @media (prefers-color-scheme: dark){ .trust-banner{ background:#177245; } }
+      .trust-points { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin: 0 0 18px; }
+      .trust-points span { background: var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:.85rem; font-weight:700; }
+      .privacy-strip { display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin:0 0 22px; }
+      .privacy-strip svg { flex:0 0 auto; margin-top:2px; color:var(--ok); }
+      .privacy-strip p { margin:0; font-size:.95rem; }
+      .picker { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+      @media (max-width:640px){ .picker{ grid-template-columns:repeat(2,1fr); } }
+      .tool-btn { display:flex; flex-direction:column; align-items:flex-start; gap:8px; background:var(--surface); border:1.5px solid var(--line); border-radius:var(--radius); padding:14px; cursor:pointer; color:var(--ink); text-align:left; font:inherit; font-weight:600; font-size:.95rem; min-height:76px; transition:border-color .15s, background .15s; }
+      .tool-btn svg { color:var(--accent); }
+      .tool-btn:hover { border-color:var(--accent); }
+      .tool-btn.active { border-color:var(--accent); background:var(--accent-soft); }
+      .tool-btn small { font-weight:400; color:var(--ink-2); font-size:.8rem; line-height:1.35; }
+      .panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; display:none; }
+      .panel.active { display:block; }
+      .panel h2 { margin:0 0 4px; font-size:1.3rem; letter-spacing:-0.01em; }
+      .panel .sub { color:var(--ink-2); margin:0 0 18px; font-size:.95rem; }
+      .dz { display:block; border:2px dashed var(--line); border-radius:var(--radius); padding:26px 16px; text-align:center; cursor:pointer; background:var(--bg); transition:border-color .15s, background .15s; }
+      .dz:hover, .dz.drag { border-color:var(--accent); background:var(--accent-soft); }
+      .dz .dz-title { display:block; font-weight:700; font-size:1rem; }
+      .dz .dz-sub { display:block; color:var(--ink-2); font-size:.87rem; margin-top:3px; }
+      .filelist { margin-top:12px; display:flex; flex-direction:column; gap:6px; }
+      .fileitem { display:flex; justify-content:space-between; gap:12px; background:var(--surface-2); border-radius:9px; padding:8px 12px; font-size:.9rem; }
+      .fileitem .fname { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .fileitem .fmeta { color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .pdfinfo { margin-top:10px; color:var(--ink-2); font-size:.9rem; min-height:1.2em; }
+      .preview { margin:12px auto 0; max-width:240px; width:auto; height:auto; border:1px solid var(--line); border-radius:8px; display:none; }
+      .controls { display:grid; gap:14px; margin-top:18px; }
+      .field label { display:block; font-weight:600; font-size:.9rem; margin-bottom:6px; }
+      .field .hint { font-weight:400; color:var(--ink-2); font-size:.83rem; margin-top:5px; }
+      input[type="text"], select, textarea { width:100%; padding:10px 12px; font:inherit; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:10px; min-height:44px; }
+      textarea { min-height:160px; resize:vertical; line-height:1.5; }
+      textarea.small-out { min-height:140px; font-size:.9rem; }
+      input[type="text"]:focus, select:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+      input[type="range"] { width:100%; accent-color:var(--accent); min-height:36px; }
+      .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      @media (max-width:560px){ .row-2{ grid-template-columns:1fr; } }
+      .run { margin-top:20px; width:100%; min-height:50px; background:var(--accent); color:var(--accent-ink); border:0; border-radius:12px; font:inherit; font-weight:700; font-size:1rem; cursor:pointer; }
+      .run:disabled { opacity:.55; cursor:wait; }
+      .status { margin-top:14px; font-size:.95rem; min-height:1.3em; }
+      .status.ok { color:var(--ok); font-weight:600; }
+      .status.err { color:var(--err); font-weight:600; }
+      .again { margin-top:8px; background:none; border:1.5px solid var(--accent); color:var(--accent); border-radius:10px; padding:9px 16px; font:inherit; font-weight:700; cursor:pointer; min-height:44px; }
+      .stat-grid { display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; }
+      .stat { background:var(--surface-2); border-radius:10px; padding:10px 14px; min-width:120px; }
+      .stat .k { font-size:.75rem; color:var(--ink-2); text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
+      .stat .v { font-size:1.15rem; font-weight:800; font-variant-numeric:tabular-nums; }
+      .meta-table { width:100%; border-collapse:collapse; margin-top:14px; font-size:.92rem; }
+      .meta-table th, .meta-table td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+      .meta-table th { color:var(--ink-2); font-weight:600; width:34%; }
+      .meta-table td { word-break:break-word; }
+      .adbox { margin:26px 0; border:2.5px dashed var(--ink-2); border-radius:var(--radius); min-height:130px; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; color:var(--ink-2); font-weight:700; font-size:1rem; background:var(--surface); }
+      section.card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-top:18px; }
+      section.card h2 { margin:0 0 10px; font-size:1.3rem; letter-spacing:-0.01em; }
+      section.card h3 { margin:18px 0 6px; font-size:1.05rem; }
+      section.card p { margin:0 0 10px; color:var(--ink-2); }
+      section.card p strong, section.card li strong { color:var(--ink); }
+      section.card ul { color:var(--ink-2); padding-left:20px; }
+      section.card li { margin-bottom:6px; }
+      .seo-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px 22px; margin-top:6px; }
+      @media (max-width:640px){ .seo-grid{ grid-template-columns:1fr; } }
+      .seo-grid article h3 { margin:0 0 6px; font-size:1rem; }
+      .seo-grid article p { font-size:.94rem; }
+      .seo-grid article a { font-weight:700; font-size:.9rem; }
+      .faq-item { border-top:1px solid var(--line); padding:14px 0; }
+      .faq-item:first-of-type { border-top:0; }
+      .faq-item h3 { margin:0 0 6px; }
+      .faq-item p { margin:0; }
+      .img-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin-top:16px; }
+      .img-card { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--bg); }
+      .img-card img { width:100%; height:180px; object-fit:contain; background:#fff; display:block; }
+      .img-card a { display:block; text-align:center; padding:9px; font-weight:700; font-size:.88rem; text-decoration:none; background:var(--surface); }
+      .img-card span { display:block; text-align:center; font-size:.8rem; color:var(--ink-2); padding:4px 0 0; background:var(--surface); }
+      a { color:var(--accent); }
+      footer { margin-top:26px; color:var(--ink-2); font-size:.85rem; text-align:center; line-height:1.7; }
+      footer a { color:var(--ink-2); }
+      .lib-error { display:none; background:var(--accent-soft); border:1px solid var(--accent); color:var(--ink); border-radius:var(--radius); padding:14px 16px; margin-bottom:16px; font-size:.95rem; }
+      .quick-nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0 4px; font-size:.88rem; }
+      .quick-nav a { background:var(--surface); border:1px solid var(--line); padding:6px 11px; border-radius:999px; text-decoration:none; color:var(--ink); font-weight:600; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1><span class="red">Free PDF Tools</span> Online — No Upload, No Signup</h1>
+        <p class="lede">Free PDF tools online to <strong>merge PDF, split PDF, compress PDF, rotate PDF, delete pages from PDF, convert PDF to images, extract text from PDF, add a watermark, add page numbers, convert images to PDF and text to PDF</strong> — all in your browser. No file upload, no account, no software to install. Pick a tool below, add your file, and download the result in seconds.</p>
+        <nav class="quick-nav" aria-label="Popular tools">
+          <a href="#tool-merge">Merge PDF</a><a href="#tool-split">Split PDF</a><a href="#tool-compress">Compress PDF</a><a href="#tool-deletepages">Delete Pages</a><a href="#tool-pdftoimages">PDF to Images</a><a href="#tool-extracttext">PDF to Text</a><a href="#faq">FAQ</a>
+        </nav>
+      </header>
+
+      <div class="trust-banner" role="banner">
+        <strong>✓ 100% Free — No Signup — Files Never Leave Your Device</strong>
+        <span>Every PDF is processed locally in your browser. Nothing is uploaded to a server, ever.</span>
+      </div>
+      <div class="trust-points"><span>✓ No upload</span><span>✓ No signup</span><span>✓ No watermarks added</span><span>✓ Works on phone &amp; computer</span><span>✓ Unlimited free use</span></div>
+
+      <div class="privacy-strip">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <p><strong>Your files never leave your device.</strong> Every tool runs 100% in this browser tab — files are opened, processed, and downloaded back to you locally. Nothing is uploaded, stored, or sent to any server. There is no server.</p>
+      </div>
+
+      <div class="lib-error" id="lib-error">The PDF library couldn&rsquo;t be loaded, so the tools can&rsquo;t run yet. Check your connection and reload the page.</div>
+
+      <nav class="picker" id="picker" aria-label="Choose a tool">
+        <button class="tool-btn active" data-tool="merge" type="button">Merge PDFs<small>Combine several PDFs into one, in order</small></button>
+        <button class="tool-btn" data-tool="split" type="button">Split / Extract<small>Pull out a page range into a new PDF</small></button>
+        <button class="tool-btn" data-tool="deletepages" type="button">Delete Pages<small>Remove pages you don&rsquo;t need</small></button>
+        <button class="tool-btn" data-tool="rotate" type="button">Rotate Pages<small>Turn pages 90°, 180°, or 270°</small></button>
+        <button class="tool-btn" data-tool="compress" type="button">Compress PDF<small>Repack the file and shrink its size</small></button>
+        <button class="tool-btn" data-tool="watermark" type="button">Watermark<small>Stamp text diagonally across every page</small></button>
+        <button class="tool-btn" data-tool="pagenumbers" type="button">Page Numbers<small>Add “Page 1 of N” style numbering</small></button>
+        <button class="tool-btn" data-tool="images" type="button">Images to PDF<small>Turn JPG / PNG images into one PDF</small></button>
+        <button class="tool-btn" data-tool="pdftoimages" type="button">PDF to Images<small>Convert each page to a PNG image</small></button>
+        <button class="tool-btn" data-tool="extracttext" type="button">Extract Text<small>Pull text out of a PDF as .txt</small></button>
+        <button class="tool-btn" data-tool="texttopdf" type="button">Text to PDF<small>Type or paste text, download as PDF</small></button>
+        <button class="tool-btn" data-tool="metadata" type="button">Remove Metadata<small>See and strip title, author, and more</small></button>
+      </nav>
+
+      <!-- MERGE -->
+      <section class="panel active" id="panel-merge">
+        <h2 id="tool-merge">Merge PDF — Combine PDFs Into One</h2>
+        <p class="sub">Pick two or more PDFs. They are combined top to bottom in the order listed.</p>
+        <label class="dz" id="dz-merge"><input type="file" accept="application/pdf,.pdf" multiple hidden /><span class="dz-title">Choose PDFs</span><span class="dz-sub">or drop them here — pick at least two</span></label>
+        <div class="filelist" id="files-merge"></div>
+        <button class="run" id="run-merge" type="button">Merge &amp; Download</button>
+        <div class="status" id="status-merge" role="status"></div>
+        <button class="again" id="again-merge" type="button" hidden>Download again</button>
+      </section>
+
+      <!-- SPLIT -->
+      <section class="panel" id="panel-split">
+        <h2 id="tool-split">Split PDF — Extract Pages</h2>
+        <p class="sub">Pull the pages you need out of a PDF into a new, smaller file.</p>
+        <label class="dz" id="dz-split"><input type="file" accept="application/pdf,.pdf" hidden /><span class="dz-title">Choose a PDF</span><span class="dz-sub">or drop it here</span></label>
+        <div class="filelist" id="files-split"></div><div class="pdfinfo" id="pdfinfo-split"></div><canvas class="preview" id="preview-split"></canvas>
+        <div class="controls"><div class="field"><label for="split-range">Pages to extract</label><input type="text" id="split-range" placeholder="e.g. 1-3, 5, 8" /><div class="hint">Use page numbers and ranges separated by commas. Leave blank to extract every page.</div></div></div>
+        <button class="run" id="run-split" type="button">Extract &amp; Download</button><div class="status" id="status-split" role="status"></div><button class="again" id="again-split" type="button" hidden>Download again</button>
+      </section>
+
+      <!-- DELETE PAGES -->
+      <section class="panel" id="panel-deletepages">
+        <h2 id="tool-deletepages">Delete Pages from PDF</h2>
+        <p class="sub">Remove unwanted pages and download a clean copy with only the pages you want to keep. This is also the fastest way to organize or reorder a PDF — delete pages here, then use Split and Merge to rebuild it in a new order.</p>
+        <label class="dz" id="dz-deletepages"><input type="file" accept="application/pdf,.pdf" hidden /><span class="dz-title">Choose a PDF</span><span class="dz-sub">or drop it here</span></label>
+        <div class="filelist" id="files-deletepages"></div><div class="pdfinfo" id="pdfinfo-deletepages"></div><canvas class="preview" id="preview-deletepages"></canvas>
+        <div class="controls"><div class="field"><label for="delete-range">Pages to delete</label><input type="text" id="delete-range" placeholder="e.g. 2, 4-5, 9" /><div class="hint">List the pages to remove, using numbers and ranges separated by commas.</div></div></div>
+        <button class="run" id="run-deletepages" type="button">Delete Pages &amp; Download</button><div class="status" id="status-deletepages" role="status"></div><button class="again" id="again-deletepages" type="button" hidden>Download again</button>
+      </section>
+
+      <!-- ROTATE -->
+      <section class="panel" id="panel-rotate">
+        <h2>Rotate PDF Pages</h2>
+        <p class="sub">Fix sideways or upside-down pages. Rotation is added to each page&rsquo;s current orientation.</p>
+        <label class="dz" id="dz-rotate"><input type="file" accept="application/pdf,.pdf" hidden /><span class="dz-title">Choose a PDF</span><span class="dz-sub">or drop it here</span></label>
+        <div class="filelist" id="files-rotate"></div><div class="pdfinfo" id="pdfinfo-rotate"></div><canvas class="preview" id="preview-rotate"></canvas>
+        <div class="controls"><div class="row-2"><div class="field"><label for="rotate-angle">Rotate by</label><select id="rotate-angle"><option value="90">90° clockwise</option><option value="180">180° (upside down)</option><option value="270">270° clockwise (90° counter-clockwise)</option></select></div><div class="field"><label for="rotate-range">Pages (optional)</label><input type="text" id="rotate-range" placeholder="Blank = all pages" /><div class="hint">e.g. 2, 4-6</div></div></div></div>
+        <button class="run" id="run-rotate" type="button">Rotate &amp; Download</button><div class="status" id="status-rotate" role="status"></div><button class="again" id="again-rotate" type="button" hidden>Download again</button>
+      </section>
+
+      <!-- COMPRESS -->
+      <section class="panel" id="panel-compress">
+        <h2 id="tool-compress">Compress PDF — Reduce PDF File Size</h2>
+        <p class="sub">Re-saves the PDF using compressed object streams, which strips wasted space from the file structure. You&rsquo;ll see the exact before / after size — image-heavy PDFs may only shrink a little, since this does not re-encode images.</p>
+        <label class="dz" id="dz-compress"><input type="file" accept="application/pdf,.pdf" hidden /><span class="dz-title">Choose a PDF</span><span class="dz-sub">or drop it here</span></label>
+        <div class="filelist" id="files-compress"></div><div class="pdfinfo" id="pdfinfo-compress"></div><canvas class="preview" id="preview-compress"></canvas>
+        <button class="run" id="run-compress" type="button">Compress &amp; Download</button><div class="status" id="status-compress" role="status"></div>
+        <div class="stat-grid" id="compress-stats" hidden><div class="stat"><div class="k">Before</div><div class="v" id="cs-before">–</div></div><div class="stat"><div class="k">After</div><div class="v" id="cs-after">–</div></div><div class="stat"><div class="k">Change</div><div class="v" id="cs-change">–</div></div></div>
+        <button class="again" id="again-compress" type="button" hidden>Download again</button>
+      </section>
+
+      <!-- WATERMARK -->
+      <section class="panel" id="panel-watermark">
+        <h2>Add Watermark to PDF</h2>
+        <p class="sub">Stamps your text diagonally across the center of every page.</p>
+        <label class="dz" id="dz-watermark"><input type="file" accept="application/pdf,.pdf" hidden /><span class="dz-title">Choose a PDF</span><span class="dz-sub">or drop it here</span></label>
+        <div class="filelist" id="files-watermark"></div><div class="pdfinfo" id="pdfinfo-watermark"></div><canvas class="preview" id="preview-watermark"></canvas>
+        <div class="controls"><div class="row-2"><div class="field"><label for="wm-text">Watermark text</label><input type="text" id="wm-text" value="DRAFT" maxlength="40" /></div><div class="field"><label for="wm-opacity">Opacity: <span id="wm-opacity-val">25%</span></label><input type="range" id="wm-opacity" min="10" max="60" step="5" value="25" /><div class="hint">Lighter is easier to read through; heavier stands out more.</div></div></div></div>
+        <button class="run" id="run-watermark" type="button">Add Watermark &amp; Download</button><div class="status" id="status-watermark" role="status"></div><button class="again" id="again-watermark" type="button" hidden>Download again</button>
+      </section>
+
+      <!-- PAGE NUMBERS -->
+      <section class="panel" id="panel-pagenumbers">
+        <h2>Add Page Numbers to PDF</h2>
+        <p class="sub">Prints a page number on every page of the PDF.</p>
+        <label class="dz" id="dz-pagenumbers"><input type="file" accept="application/pdf,.pdf" hidden /><span class="dz-title">Choose a PDF</span><span class="dz-sub">or drop it here</span></label>
+        <div class="filelist" id="files-pagenumbers"></div><div class="pdfinfo" id="pdfinfo-pagenumbers"></div><canvas class="preview" id="preview-pagenumbers"></canvas>
+        <div class="controls"><div class="row-2"><div class="field"><label for="pn-format">Format</label><select id="pn-format"><option value="of">Page 1 of 12</option><option value="plain">1</option><option value="dash">– 1 –</option></select></div><div class="field"><label for="pn-pos">Position</label><select id="pn-pos"><option value="bc">Bottom center</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="tl">Top left</option></select></div></div></div>
+        <button class="run" id="run-pagenumbers" type="button">Add Numbers &amp; Download</button><div class="status" id="status-pagenumbers" role="status"></div><button class="again" id="again-pagenumbers" type="button" hidden>Download again</button>
+      </section>
+
+      <!-- IMAGES TO PDF -->
+      <section class="panel" id="panel-images">
+        <h2>Images to PDF — JPG to PDF &amp; PNG to PDF</h2>
+        <p class="sub">Combine JPG and PNG images into a single PDF — one image per page, laid out on A4 pages in the order listed.</p>
+        <label class="dz" id="dz-images"><input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple hidden /><span class="dz-title">Choose images</span><span class="dz-sub">or drop them here — JPG or PNG</span></label>
+        <div class="filelist" id="files-images"></div>
+        <button class="run" id="run-images" type="button">Build PDF &amp; Download</button><div class="status" id="status-images" role="status"></div><button class="again" id="again-images" type="button" hidden>Download again</button>
+      </section>
+
+      <!-- PDF TO IMAGES -->
+      <section class="panel" id="panel-pdftoimages">
+        <h2 id="tool-pdftoimages">PDF to Images — Convert PDF to PNG</h2>
+        <p class="sub">Convert each page of your PDF into a high-quality PNG image you can save, share, or insert into a document or presentation. Images are rendered right here in your browser.</p>
+        <label class="dz" id="dz-pdftoimages"><input type="file" accept="application/pdf,.pdf" hidden /><span class="dz-title">Choose a PDF</span><span class="dz-sub">or drop it here</span></label>
+        <div class="filelist" id="files-pdftoimages"></div><div class="pdfinfo" id="pdfinfo-pdftoimages"></div><canvas class="preview" id="preview-pdftoimages"></canvas>
+        <div class="controls"><div class="field"><label for="p2i-scale">Image quality</label><select id="p2i-scale"><option value="1.5">Standard (1.5×)</option><option value="2" selected>High (2×) — recommended</option><option value="3">Extra high (3×)</option></select><div class="hint">Higher quality makes larger PNG files. After converting, tap Download under each page image.</div></div></div>
+        <button class="run" id="run-pdftoimages" type="button">Convert Pages to PNG Images</button><div class="status" id="status-pdftoimages" role="status"></div>
+        <div class="img-grid" id="pdfimages-output"></div>
+      </section>
+
+      <!-- EXTRACT TEXT -->
+      <section class="panel" id="panel-extracttext">
+        <h2 id="tool-extracttext">Extract Text from PDF — PDF to Text</h2>
+        <p class="sub">Pull all the readable text out of a PDF and download it as a plain .txt file. Works best on PDFs with real text — scanned image PDFs may contain little or no extractable text.</p>
+        <label class="dz" id="dz-extracttext"><input type="file" accept="application/pdf,.pdf" hidden /><span class="dz-title">Choose a PDF</span><span class="dz-sub">or drop it here</span></label>
+        <div class="filelist" id="files-extracttext"></div><div class="pdfinfo" id="pdfinfo-extracttext"></div><canvas class="preview" id="preview-extracttext"></canvas>
+        <button class="run" id="run-extracttext" type="button">Extract Text &amp; Download .txt</button><div class="status" id="status-extracttext" role="status"></div>
+        <div class="controls"><div class="field"><label for="extract-output">Extracted text preview</label><textarea class="small-out" id="extract-output" readonly placeholder="Extracted text will appear here…"></textarea></div></div>
+        <button class="again" id="again-extracttext" type="button" hidden>Download .txt again</button>
+      </section>
+
+      <!-- TEXT TO PDF -->
+      <section class="panel" id="panel-texttopdf">
+        <h2>Text to PDF — Create a PDF from Text</h2>
+        <p class="sub">Type or paste any text and turn it into a clean, paginated PDF document. Perfect for notes, letters, essays, and simple documents — no file needed.</p>
+        <div class="controls">
+          <div class="row-2">
+            <div class="field"><label for="ttp-title">Document title (optional)</label><input type="text" id="ttp-title" placeholder="e.g. My Notes" maxlength="80" /></div>
+            <div class="field"><label for="ttp-size">Text size</label><select id="ttp-size"><option value="11">11 pt</option><option value="12" selected>12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option></select></div>
+          </div>
+          <div class="field"><label for="ttp-text">Your text</label><textarea id="ttp-text" placeholder="Type or paste your text here…"></textarea><div class="hint">Blank lines start a new paragraph. Long lines wrap automatically and text flows onto new pages as needed.</div></div>
+        </div>
+        <button class="run" id="run-texttopdf" type="button">Create PDF &amp; Download</button><div class="status" id="status-texttopdf" role="status"></div><button class="again" id="again-texttopdf" type="button" hidden>Download again</button>
+      </section>
+
+      <!-- METADATA -->
+      <section class="panel" id="panel-metadata">
+        <h2>Remove PDF Metadata</h2>
+        <p class="sub">PDFs quietly carry a title, author name, the software that made them, and more. Pick a file to see what&rsquo;s inside it, then download a cleaned copy.</p>
+        <label class="dz" id="dz-metadata"><input type="file" accept="application/pdf,.pdf" hidden /><span class="dz-title">Choose a PDF</span><span class="dz-sub">or drop it here</span></label>
+        <div class="filelist" id="files-metadata"></div><canvas class="preview" id="preview-metadata"></canvas><div id="meta-view"></div>
+        <button class="run" id="run-metadata" type="button">Remove Metadata &amp; Download</button><div class="status" id="status-metadata" role="status"></div><button class="again" id="again-metadata" type="button" hidden>Download again</button>
+      </section>
+
+      <div class="adbox">Ad placeholder — AdSense goes here after approval and signup</div>
+
+      <!-- SEO: PER-TOOL DESCRIPTIONS -->
+      <section class="card" aria-labelledby="all-tools-heading">
+        <h2 id="all-tools-heading">All Free PDF Tools — What Each Tool Does</h2>
+        <p>Every tool below is free online, needs no signup, and works without uploading your file. Search for the job you need — merge PDF, split PDF, compress PDF and more — and use it instantly in your browser.</p>
+        <div class="seo-grid">
+          <article><h3>Merge PDF</h3><p>Use Merge PDF to combine two or more PDF files into a single PDF in the exact order you choose. It is perfect for joining chapters, contracts, invoices, or scanned pages into one document you can email or print. Just add your PDFs, click Merge, and download the combined file — free, with no upload.</p></article>
+          <article><h3>Split PDF</h3><p>Split PDF lets you extract a page range — for example pages 1–3, 5, and 8 — from a larger PDF into a new, smaller PDF file. Use it to pull one chapter, one form, or one receipt out of a big document without sending the whole thing. You can also extract every page as a straight copy.</p></article>
+          <article><h3>Delete Pages from PDF</h3><p>Delete Pages from PDF removes the pages you don&rsquo;t need and keeps everything else in order. Remove blank pages, cover sheets, duplicates, or mistakes in seconds, then download the cleaned PDF. Combined with Split and Merge, it also lets you organize and reorder PDF pages.</p></article>
+          <article><h3>Rotate PDF</h3><p>Rotate PDF fixes sideways or upside-down pages by turning them 90°, 180°, or 270°. Apply the rotation to every page or only to selected pages, such as a single scanned page that came out sideways. The rotation is saved permanently in the downloaded file.</p></article>
+          <article><h3>Compress PDF</h3><p>Compress PDF reduces PDF file size by repacking the file with compressed object streams and removing wasted space in the file structure. You see the exact before and after size, so you know how much you saved. It is ideal when you need a smaller PDF for email attachments or upload limits.</p></article>
+          <article><h3>Watermark PDF</h3><p>Add a watermark to a PDF by stamping text like DRAFT, CONFIDENTIAL, or your name diagonally across every page. Choose your wording and how light or strong the watermark appears. Watermarking helps protect drafts and makes the status of a document clear at a glance.</p></article>
+          <article><h3>Add Page Numbers to PDF</h3><p>Add page numbers to a PDF in formats like “Page 1 of 12”, a plain number, or a dashed number, placed at the top or bottom of the page. Page numbers make long reports, ebooks, and printed documents easier to follow, reference, and put back in order.</p></article>
+          <article><h3>Images to PDF — JPG to PDF</h3><p>Convert JPG to PDF and PNG to PDF by combining your images into one PDF, with one image per A4 page in the order you add them. It is the easy way to turn photos, screenshots, and scans into a single document you can share anywhere. No image upload — conversion happens on your device.</p></article>
+          <article><h3>PDF to Images — PDF to PNG</h3><p>Convert PDF to images by rendering each page of your PDF as a high-quality PNG image. Use PDF to PNG when you need a page as a picture for a presentation, website, social post, or document. Pick standard, high, or extra-high quality and download each page image.</p></article>
+          <article><h3>Extract Text from PDF — PDF to Text</h3><p>Extract text from a PDF and download it as a plain text (.txt) file you can edit, search, or reuse anywhere. This PDF to text tool reads the real text stored in the PDF page by page. Scanned image-only PDFs may have little extractable text, since there is no text layer to read.</p></article>
+          <article><h3>Text to PDF</h3><p>Text to PDF turns typed or pasted text into a clean, paginated PDF document with automatic line wrapping and page breaks. Use it for notes, letters, essays, and simple documents when you need a PDF without a word processor. Add an optional title, choose a text size, and download your PDF.</p></article>
+          <article><h3>Remove PDF Metadata</h3><p>Remove metadata from a PDF to strip hidden details like the document title, author name, subject, keywords, and the software that created it. First see exactly what your PDF currently carries, then download a cleaned copy. It is a simple privacy step before sharing a file publicly.</p></article>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="card" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions — Free PDF Tools</h2>
+        <div class="faq-item"><h3>Is it free to use these PDF tools?</h3><p>Yes. Every tool on Free PDF Tools is <strong>100% free</strong> with no signup, no account, no trial, and no watermark added to your files. You can merge, split, compress, rotate, convert, and edit PDFs as many times as you need at no cost.</p></div>
+        <div class="faq-item"><h3>Are my files uploaded to a server?</h3><p>No. Your files are <strong>never uploaded</strong>. All processing happens locally in your web browser using JavaScript on your own device, and your finished file downloads straight back to you. This site has no file server, no storage, and no way to see, keep, or share your documents. Close the tab and nothing remains.</p></div>
+        <div class="faq-item"><h3>How do I merge a PDF?</h3><p>To merge a PDF, open the <strong>Merge PDF</strong> tool at the top of this page, choose two or more PDF files in the order you want them combined, then click <strong>Merge &amp; Download</strong>. Your combined PDF downloads immediately, with all pages in order.</p></div>
+        <div class="faq-item"><h3>How do I compress a PDF?</h3><p>To compress a PDF and reduce its file size, open the <strong>Compress PDF</strong> tool, choose your PDF, and click <strong>Compress &amp; Download</strong>. The tool repacks the file and shows you the before and after size so you can see exactly how much smaller it got.</p></div>
+        <div class="faq-item"><h3>How do I split a PDF?</h3><p>To split a PDF, open the <strong>Split PDF</strong> tool, choose your file, and type the pages you want to extract — for example <strong>1-3, 5, 8</strong> — then click <strong>Extract &amp; Download</strong>. To remove pages instead, use Delete Pages; to save pages as pictures, use PDF to Images.</p></div>
+        <div class="faq-item"><h3>Is there a file size limit?</h3><p>There is no fixed file size limit set by this site, because files are processed on your own device rather than on a server. Very large PDFs — especially hundreds of pages or very large scans — are limited only by your device&rsquo;s memory and browser, and may take longer or struggle on older phones. If a very large file fails, try splitting it into smaller parts first.</p></div>
+        <div class="faq-item"><h3>Do I need to install software or create an account?</h3><p>No. Free PDF Tools works entirely in your browser on phones, tablets, and computers — no download, no installation, no signup, and no email address required. Just open a tool, add your file, and download the result.</p></div>
+        <div class="faq-item"><h3>How do I convert a PDF to images or text?</h3><p>Use <strong>PDF to Images</strong> to convert each PDF page to a PNG image, or <strong>Extract Text</strong> to convert a PDF to text and download a .txt file. To go the other way, use <strong>Images to PDF</strong> for JPG and PNG files, or <strong>Text to PDF</strong> to create a PDF from typed text.</p></div>
+      </section>
+
+      <div class="adbox">Ad placeholder — AdSense goes here after approval and signup</div>
+
+      <!-- PRIVACY POLICY -->
+      <section class="card" id="privacy" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">Privacy Policy</h2>
+        <p><strong>Last updated: December 19, 2026.</strong> This Privacy Policy explains how Free PDF Tools (“we”, “the site”) handles information when you use this website. The short version: <strong>your files are processed locally on your device and are never uploaded, stored, or shared by us.</strong></p>
+        <h3>Files you open with our tools</h3>
+        <p>Every tool on this site runs entirely in your web browser using JavaScript. When you select a PDF or image, your browser reads it into your device&rsquo;s memory, processes it on the spot, and offers the result back to you as a download. <strong>Files are never transmitted to us or to any server we control, never stored, and never shared.</strong> We have no access to the content of your documents, and closing the browser tab removes the file from the page&rsquo;s memory.</p>
+        <h3>Accounts and personal information</h3>
+        <p>This version of the site has <strong>no accounts, no signups, no login, and no forms that collect your name, email address, or other personal information</strong>. We do not ask for, collect, or store personal information through the tools themselves.</p>
+        <h3>Cookies, analytics, and tracking</h3>
+        <p>In this version, the site itself sets <strong>no tracking cookies and runs no analytics or advertising tracking scripts of its own</strong>. The PDF libraries used by the tools are loaded from public content delivery networks (jsDelivr and cdnjs); those providers may see a standard web request — such as your IP address and browser type — when your browser downloads the library files, as with any website that loads third-party files. Your PDF and image files are never part of those requests.</p>
+        <h3>Advertising</h3>
+        <p>This page currently shows labelled ad placeholders only — no real ads are served in this version. If advertising (such as Google AdSense) is added in a future version, the advertising provider may use cookies or similar technologies to serve and measure ads, governed by that provider&rsquo;s own privacy policy. This Privacy Policy will be updated before any such advertising goes live, and the update will describe the provider, the cookies used, and your choices.</p>
+        <h3>Downloads</h3>
+        <p>Files you download are generated on your device. What you do with them afterwards — saving, sharing, or deleting them — is entirely under your control.</p>
+        <h3>Children&rsquo;s privacy</h3>
+        <p>The tools are general-purpose document utilities and are not directed at children. Because we collect no personal information through the site, we hold no children&rsquo;s personal information.</p>
+        <h3>Changes to this policy</h3>
+        <p>If this policy changes — for example, if advertising or analytics are added — the updated policy will be posted on this page with a new “last updated” date before the change takes effect.</p>
+        <h3>Contact</h3>
+        <p>Questions about this policy can be raised through the site owner&rsquo;s published contact channel once the site is launched publicly. Until then, this page is the complete statement of how this version handles your information: locally, and not at all beyond your own device.</p>
+      </section>
+
+      <!-- TERMS / ABOUT -->
+      <section class="card" id="terms" aria-labelledby="terms-heading">
+        <h2 id="terms-heading">Terms of Use &amp; About Free PDF Tools</h2>
+        <h3>About this site</h3>
+        <p><strong>Free PDF Tools</strong> is a free online collection of everyday PDF utilities — merge PDF, split PDF, compress PDF, rotate PDF, delete pages, PDF to images, extract text, text to PDF, images to PDF, watermark PDF, page numbers, and metadata removal. It was built so anyone can finish common PDF jobs quickly, for free, without uploading private documents to a stranger&rsquo;s server and without creating an account.</p>
+        <h3>How the service works</h3>
+        <p>All tools run <strong>locally in your browser</strong>. There is no file-processing server: your files never leave your device, we cannot view them, and we keep no copies. Because processing uses your device&rsquo;s resources, results and speed depend on your device and browser.</p>
+        <h3>Acceptable use</h3>
+        <p>You may use these tools for any lawful purpose, for your own documents or documents you have the right to edit. You are responsible for the files you process and for complying with copyright, privacy, and other laws that apply to them. Do not use the site to infringe anyone&rsquo;s rights or to process documents unlawfully.</p>
+        <h3>No warranty</h3>
+        <p>The tools are provided <strong>free of charge, “as is”, without warranties of any kind</strong>. Always keep your original file and check the downloaded result before relying on it — especially for legal, financial, medical, or official documents. We are not liable for lost files, incorrect results, or damages arising from use of the site, to the fullest extent permitted by law.</p>
+        <h3>File size and availability</h3>
+        <p>There is no site-imposed file size limit, but very large files are limited by your device&rsquo;s memory and may fail in the browser. The site may change, add, or remove tools at any time, and availability is not guaranteed.</p>
+        <h3>Advertising and third parties</h3>
+        <p>This version shows ad placeholders only and contains no real advertising code, no publisher ID, and no signup. Links to the open-source libraries we use (pdf-lib and PDF.js) point to their official project pages and are governed by those projects&rsquo; own terms and licenses, listed below.</p>
+        <h3>Changes to these terms</h3>
+        <p>These terms may be updated as the site evolves; the version posted on this page is the version that applies. Continued use of the site after an update means you accept the updated terms.</p>
+      </section>
+
+      <section class="card lic">
+        <h2>Open-source licenses</h2>
+        <p><strong>pdf-lib</strong> — PDF creation and editing library, used under the <strong>MIT License</strong>. Copyright &copy; 2019 Dylan Woo (Hopding) and contributors. <a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener">github.com/Hopding/pdf-lib</a></p>
+        <p><strong>PDF.js</strong> — PDF renderer used for page previews, PDF to Images, and Extract Text, used under the <strong>Apache License, Version 2.0</strong>. Copyright &copy; Mozilla and PDF.js contributors. <a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener">github.com/mozilla/pdf.js</a></p>
+        <p>Both libraries are loaded from public CDNs at page-open time; your PDF files themselves are never sent anywhere, as described in the Privacy Policy above.</p>
+      </section>
+
+      <footer>
+        <strong>Free PDF Tools</strong> — Free PDF Tools Online · No Upload · No Signup · Files Never Leave Your Device<br />
+        <a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms &amp; About</a> · <a href="#faq">FAQ</a>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+      (function () {
+        'use strict';
+        var libOk = typeof window.PDFLib !== 'undefined';
+        if (!libOk) document.getElementById('lib-error').style.display = 'block';
+        if (window.pdfjsLib) { try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; } catch (e) {} }
+
+        function fmtBytes(n) { if (!isFinite(n)) return '–'; if (n === 0) return '0 B'; var u=['B','KB','MB','GB']; var i=Math.min(u.length-1, Math.floor(Math.log(n)/Math.log(1024))); return (n/Math.pow(1024,i)).toFixed(i===0?0:1)+' '+u[i]; }
+        function baseName(name, fallback) { var b=(name||'').replace(/\.[^.]+$/,''); return b||fallback||'document'; }
+        function saveBlob(blob, filename) { var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },5000); }
+        function saveBytes(bytes, filename) { saveBlob(new Blob([bytes],{type:'application/pdf'}), filename); }
+        function setStatus(id, msg, kind) { var el=document.getElementById('status-'+id); if(!el) return; el.textContent=msg||''; el.className='status'+(kind?' '+kind:''); }
+        var lastResults={};
+        function finish(id, bytes, filename, msg) { lastResults[id]={bytes:bytes,filename:filename}; saveBytes(bytes,filename); setStatus(id, msg+' Your download has started.','ok'); var again=document.getElementById('again-'+id); if(again){ again.hidden=false; again.onclick=function(){ saveBytes(lastResults[id].bytes,lastResults[id].filename); }; } }
+        function parseRanges(str,total){ str=(str||'').trim(); if(!str){ var all=[]; for(var i=0;i<total;i++) all.push(i); return all; } var seen={},out=[]; var parts=str.split(','); for(var k=0;k<parts.length;k++){ var part=parts[k].trim(); if(!part) continue; var m=part.match(/^(\d+)\s*-\s*(\d+)$/); if(m){ var a=+m[1],b=+m[2]; if(a>b){var t=a;a=b;b=t;} for(var p=a;p<=b;p++){ if(p>=1&&p<=total&&!seen[p-1]){seen[p-1]=1;out.push(p-1);} } } else if(/^\d+$/.test(part)){ var n=+part; if(n>=1&&n<=total&&!seen[n-1]){seen[n-1]=1;out.push(n-1);} } else { throw new Error('Could not read "'+part+'" — use pages like 1-3, 5, 8.'); } } if(!out.length) throw new Error('No pages matched that range — the PDF has '+total+' page'+(total===1?'':'s')+'.'); out.sort(function(x,y){return x-y;}); return out; }
+        async function renderPreview(file, canvas){ try{ if(!window.pdfjsLib||!file){canvas.style.display='none';return;} var buf=await file.arrayBuffer(); var pdf=await window.pdfjsLib.getDocument({data:buf}).promise; var page=await pdf.getPage(1); var v1=page.getViewport({scale:1}); var vp=page.getViewport({scale:240/v1.width}); canvas.width=vp.width; canvas.height=vp.height; await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise; canvas.style.display='block'; }catch(e){ canvas.style.display='none'; } }
+        async function showPdfInfo(file, el){ try{ var doc=await PDFLib.PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true}); var n=doc.getPageCount(); el.textContent=n+' page'+(n===1?'':'s')+' · '+fmtBytes(file.size); }catch(e){ el.textContent='Could not read this PDF — it may be encrypted or damaged.'; } }
+
+        var picker=document.getElementById('picker');
+        // Clicking an SEO/tool anchor should also activate the panel if it maps to one
+        picker.addEventListener('click',function(e){ var btn=e.target.closest('.tool-btn'); if(!btn) return; activateTool(btn.getAttribute('data-tool')); });
+        function activateTool(tool){ var btns=picker.querySelectorAll('.tool-btn'); for(var i=0;i<btns.length;i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-tool')===tool); var panels=document.querySelectorAll('.panel'); for(var j=0;j<panels.length;j++) panels[j].classList.toggle('active', panels[j].id==='panel-'+tool); }
+        // Hash links like #tool-merge map to panels
+        document.querySelectorAll('a[href^="#tool-"]').forEach(function(a){ a.addEventListener('click',function(){ var id=a.getAttribute('href').slice(6); // after #tool-
+          var map={merge:'merge',split:'split',compress:'compress',deletepages:'deletepages',pdftoimages:'pdftoimages',extracttext:'extracttext'}; if(map[id]) activateTool(map[id]); }); });
+
+        var state={};
+        function setupDrop(id, opts){ opts=opts||{}; var dz=document.getElementById('dz-'+id); if(!dz){ state[id]={files:[]}; return state[id]; } var input=dz.querySelector('input[type="file"]'); var listEl=document.getElementById('files-'+id); var entry={files:[]}; state[id]=entry; function handle(fileList){ var files=Array.prototype.slice.call(fileList||[]); if(!opts.multiple) files=files.slice(0,1); entry.files=files; if(listEl){ listEl.innerHTML=''; files.forEach(function(f){ var div=document.createElement('div'); div.className='fileitem'; var nm=document.createElement('span'); nm.className='fname'; nm.textContent=f.name; var mt=document.createElement('span'); mt.className='fmeta'; mt.textContent=fmtBytes(f.size); div.appendChild(nm); div.appendChild(mt); listEl.appendChild(div); }); } var pv=document.getElementById('preview-'+id); if(pv){ if(files.length) renderPreview(files[0],pv); else pv.style.display='none'; } var info=document.getElementById('pdfinfo-'+id); if(info){ if(files.length) showPdfInfo(files[0],info); else info.textContent=''; } setStatus(id,'',''); var again=document.getElementById('again-'+id); if(again) again.hidden=true; if(opts.onFiles) opts.onFiles(files); } input.addEventListener('change',function(){ handle(input.files); }); ['dragenter','dragover'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); dz.classList.add('drag'); }); }); ['dragleave','drop'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); dz.classList.remove('drag'); }); }); dz.addEventListener('drop',function(e){ handle(e.dataTransfer.files); }); return entry; }
+        function needFiles(id,min,what){ var files=(state[id]&&state[id].files)||[]; if(!libOk) throw new Error('The PDF library did not load — check your connection and reload the page.'); if(files.length<min) throw new Error('Choose '+what+' first.'); return files; }
+        async function runTool(id,fn){ var btn=document.getElementById('run-'+id); if(btn) btn.disabled=true; setStatus(id,'Working…',''); try{ await fn(); }catch(err){ setStatus(id,'Something went wrong: '+(err&&err.message?err.message:err),'err'); } if(btn) btn.disabled=false; }
+        async function loadPdf(file){ return PDFLib.PDFDocument.load(await file.arrayBuffer()); }
+        async function loadPdfJs(file){ if(!window.pdfjsLib) throw new Error('The PDF viewer library did not load — check your connection and reload the page.'); var buf=await file.arrayBuffer(); return window.pdfjsLib.getDocument({data:buf}).promise; }
+
+        /* MERGE */
+        setupDrop('merge',{multiple:true});
+        document.getElementById('run-merge').addEventListener('click',function(){ runTool('merge',async function(){ var files=needFiles('merge',2,'at least two PDFs'); var out=await PDFLib.PDFDocument.create(); var total=0; for(var i=0;i<files.length;i++){ var src=await loadPdf(files[i]); var pages=await out.copyPages(src,src.getPageIndices()); pages.forEach(function(p){out.addPage(p);}); total+=src.getPageCount(); } var bytes=await out.save(); finish('merge',bytes,'merged.pdf','Merged '+files.length+' PDFs into one file with '+total+' pages ('+fmtBytes(bytes.length)+').'); }); });
+
+        /* SPLIT */
+        setupDrop('split',{});
+        document.getElementById('run-split').addEventListener('click',function(){ runTool('split',async function(){ var file=needFiles('split',1,'a PDF')[0]; var src=await loadPdf(file); var idx=parseRanges(document.getElementById('split-range').value,src.getPageCount()); var out=await PDFLib.PDFDocument.create(); var pages=await out.copyPages(src,idx); pages.forEach(function(p){out.addPage(p);}); var bytes=await out.save(); finish('split',bytes,baseName(file.name)+'-extracted.pdf','Extracted '+idx.length+' page'+(idx.length===1?'':'s')+' ('+fmtBytes(bytes.length)+').'); }); });
+
+        /* DELETE PAGES */
+        setupDrop('deletepages',{});
+        document.getElementById('run-deletepages').addEventListener('click',function(){ runTool('deletepages',async function(){ var file=needFiles('deletepages',1,'a PDF')[0]; var raw=document.getElementById('delete-range').value.trim(); if(!raw) throw new Error('Type the pages to delete first, e.g. 2, 4-5.'); var src=await loadPdf(file); var total=src.getPageCount(); var del=parseRanges(raw,total); var delSet={}; del.forEach(function(i){delSet[i]=1;}); var keep=[]; for(var i=0;i<total;i++) if(!delSet[i]) keep.push(i); if(!keep.length) throw new Error('That would delete every page — keep at least one page.'); var out=await PDFLib.PDFDocument.create(); var pages=await out.copyPages(src,keep); pages.forEach(function(p){out.addPage(p);}); var bytes=await out.save(); finish('deletepages',bytes,baseName(file.name)+'-pages-deleted.pdf','Deleted '+del.length+' page'+(del.length===1?'':'s')+' and kept '+keep.length+' page'+(keep.length===1?'':'s')+' ('+fmtBytes(bytes.length)+').'); }); });
+
+        /* ROTATE */
+        setupDrop('rotate',{});
+        document.getElementById('run-rotate').addEventListener('click',function(){ runTool('rotate',async function(){ var file=needFiles('rotate',1,'a PDF')[0]; var doc=await loadPdf(file); var add=parseInt(document.getElementById('rotate-angle').value,10); var idx=parseRanges(document.getElementById('rotate-range').value,doc.getPageCount()); var pages=doc.getPages(); idx.forEach(function(i){ var cur=pages[i].getRotation().angle; pages[i].setRotation(PDFLib.degrees((cur+add)%360)); }); var bytes=await doc.save(); finish('rotate',bytes,baseName(file.name)+'-rotated.pdf','Rotated '+idx.length+' page'+(idx.length===1?'':'s')+' by '+add+'°.'); }); });
+
+        /* COMPRESS */
+        setupDrop('compress',{});
+        document.getElementById('run-compress').addEventListener('click',function(){ runTool('compress',async function(){ var file=needFiles('compress',1,'a PDF')[0]; var doc=await loadPdf(file); var bytes=await doc.save({useObjectStreams:true}); var before=file.size, after=bytes.length; var pct=before>0?((before-after)/before*100):0; document.getElementById('cs-before').textContent=fmtBytes(before); document.getElementById('cs-after').textContent=fmtBytes(after); document.getElementById('cs-change').textContent=(pct>=0?'−':'+')+Math.abs(pct).toFixed(1)+'%'; document.getElementById('compress-stats').hidden=false; var msg=pct>0.5?'Repacked and shrank the file by '+pct.toFixed(1)+'% (saved '+fmtBytes(before-after)+').':'Repacked the file. This one was already tightly packed, so the size barely changed.'; finish('compress',bytes,baseName(file.name)+'-compressed.pdf',msg); }); });
+
+        /* WATERMARK */
+        setupDrop('watermark',{});
+        var wmOp=document.getElementById('wm-opacity'); wmOp.addEventListener('input',function(){ document.getElementById('wm-opacity-val').textContent=wmOp.value+'%'; });
+        document.getElementById('run-watermark').addEventListener('click',function(){ runTool('watermark',async function(){ var file=needFiles('watermark',1,'a PDF')[0]; var text=document.getElementById('wm-text').value.trim(); if(!text) throw new Error('Type the watermark text first.'); var opacity=parseInt(wmOp.value,10)/100; var doc=await loadPdf(file); var font=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold); var rad=Math.PI/4; doc.getPages().forEach(function(page){ var size=page.getSize(); var wAt100=font.widthOfTextAtSize(text,100); var sizePt=Math.max(16,Math.min(96,100*(Math.min(size.width,size.height)*1.05)/wAt100)); var w=font.widthOfTextAtSize(text,sizePt); var cx=size.width/2, cy=size.height/2; page.drawText(text,{x:cx-(w/2)*Math.cos(rad), y:cy-(w/2)*Math.sin(rad), size:sizePt, font:font, color:PDFLib.rgb(0.42,0.42,0.45), opacity:opacity, rotate:PDFLib.degrees(45)}); }); var bytes=await doc.save(); finish('watermark',bytes,baseName(file.name)+'-watermarked.pdf','Watermarked all '+doc.getPageCount()+' pages with "'+text+'".'); }); });
+
+        /* PAGE NUMBERS */
+        setupDrop('pagenumbers',{});
+        document.getElementById('run-pagenumbers').addEventListener('click',function(){ runTool('pagenumbers',async function(){ var file=needFiles('pagenumbers',1,'a PDF')[0]; var format=document.getElementById('pn-format').value; var pos=document.getElementById('pn-pos').value; var doc=await loadPdf(file); var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica); var pages=doc.getPages(); var total=pages.length; pages.forEach(function(page,i){ var label=format==='of'?'Page '+(i+1)+' of '+total:format==='dash'?'– '+(i+1)+' –':''+(i+1); var sizePt=10; var w=font.widthOfTextAtSize(label,sizePt); var dims=page.getSize(); var margin=26; var x=pos.charAt(1)==='c'?(dims.width-w)/2:pos.charAt(1)==='r'?dims.width-margin-w:margin; var y=pos.charAt(0)==='t'?dims.height-margin-sizePt:margin; page.drawText(label,{x:x,y:y,size:sizePt,font:font,color:PDFLib.rgb(0.25,0.25,0.28)}); }); var bytes=await doc.save(); finish('pagenumbers',bytes,baseName(file.name)+'-numbered.pdf','Added page numbers to all '+total+' pages.'); }); });
+
+        /* IMAGES TO PDF */
+        setupDrop('images',{multiple:true});
+        document.getElementById('run-images').addEventListener('click',function(){ runTool('images',async function(){ var files=needFiles('images',1,'at least one image'); var doc=await PDFLib.PDFDocument.create(); var PW=595.28,PH=841.89,M=36; for(var i=0;i<files.length;i++){ var buf=new Uint8Array(await files[i].arrayBuffer()); var isPng=buf[0]===0x89&&buf[1]===0x50; var isJpg=buf[0]===0xFF&&buf[1]===0xD8; var img; if(isPng) img=await doc.embedPng(buf); else if(isJpg) img=await doc.embedJpg(buf); else throw new Error('"'+files[i].name+'" is not a JPG or PNG image.'); var fit=Math.min((PW-2*M)/img.width,(PH-2*M)/img.height); var scale=Math.min(fit,1); var w=img.width*scale,h=img.height*scale; var page=doc.addPage([PW,PH]); page.drawImage(img,{x:(PW-w)/2,y:(PH-h)/2,width:w,height:h}); } var bytes=await doc.save(); finish('images',bytes,'images.pdf','Built a '+files.length+'-page PDF from your images ('+fmtBytes(bytes.length)+').'); }); });
+
+        /* PDF TO IMAGES */
+        setupDrop('pdftoimages',{});
+        document.getElementById('run-pdftoimages').addEventListener('click',function(){ runTool('pdftoimages',async function(){ var file=needFiles('pdftoimages',1,'a PDF')[0]; if(!window.pdfjsLib) throw new Error('The PDF viewer library did not load — check your connection and reload.'); var scale=parseFloat(document.getElementById('p2i-scale').value)||2; var pdf=await loadPdfJs(file); var outEl=document.getElementById('pdfimages-output'); outEl.innerHTML=''; var base=baseName(file.name); for(var p=1;p<=pdf.numPages;p++){ setStatus('pdftoimages','Rendering page '+p+' of '+pdf.numPages+'…',''); var page=await pdf.getPage(p); var vp=page.getViewport({scale:scale}); var canvas=document.createElement('canvas'); canvas.width=vp.width; canvas.height=vp.height; await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise; var blob=await new Promise(function(res){ canvas.toBlob(res,'image/png'); }); if(!blob) continue; var url=URL.createObjectURL(blob); var card=document.createElement('div'); card.className='img-card'; var img=document.createElement('img'); img.src=url; img.alt='Page '+p+' of '+file.name+' as PNG image'; var label=document.createElement('span'); label.textContent='Page '+p; var a=document.createElement('a'); a.href=url; a.download=base+'-page-'+p+'.png'; a.textContent='Download PNG'; card.appendChild(img); card.appendChild(label); card.appendChild(a); outEl.appendChild(card); } setStatus('pdftoimages','Converted '+pdf.numPages+' page'+(pdf.numPages===1?'':'s')+' to PNG images. Tap Download under each image to save it.','ok'); }); });
+
+        /* EXTRACT TEXT */
+        setupDrop('extracttext',{});
+        var lastTextBlob=null, lastTextName='extracted-text.txt';
+        document.getElementById('run-extracttext').addEventListener('click',function(){ runTool('extracttext',async function(){ var file=needFiles('extracttext',1,'a PDF')[0]; var pdf=await loadPdfJs(file); var chunks=[]; for(var p=1;p<=pdf.numPages;p++){ var page=await pdf.getPage(p); var tc=await page.getTextContent(); var lines={}, order=[]; tc.items.forEach(function(it){ var y=Math.round(it.transform[5]); if(!lines[y]){lines[y]=[]; order.push(y);} lines[y].push(it.str); }); order.sort(function(a,b){return b-a;}); var pageText=order.map(function(y){return lines[y].join(' ');}).join('\n'); chunks.push('--- Page '+p+' ---\n'+pageText); setStatus('extracttext','Extracting page '+p+' of '+pdf.numPages+'…',''); } var fullText=chunks.join('\n\n'); document.getElementById('extract-output').value=fullText; if(!fullText.replace(/[-\sPage\d]/g,'')) { setStatus('extracttext','No readable text was found — this PDF may be scanned images only.','err'); return; } lastTextName=baseName(file.name)+'.txt'; lastTextBlob=new Blob([fullText],{type:'text/plain;charset=utf-8'}); saveBlob(lastTextBlob,lastTextName); var again=document.getElementById('again-extracttext'); again.hidden=false; again.onclick=function(){ if(lastTextBlob) saveBlob(lastTextBlob,lastTextName); }; setStatus('extracttext','Extracted text from '+pdf.numPages+' page'+(pdf.numPages===1?'':'s')+' ('+fullText.length.toLocaleString()+' characters). Your .txt download has started.','ok'); }); });
+
+        /* TEXT TO PDF */
+        state['texttopdf']={files:[]};
+        document.getElementById('run-texttopdf').addEventListener('click',function(){ runTool('texttopdf',async function(){ if(!libOk) throw new Error('The PDF library did not load — check your connection and reload the page.'); var text=document.getElementById('ttp-text').value; if(!text.trim()) throw new Error('Type or paste some text first.'); var title=document.getElementById('ttp-title').value.trim(); var fontSize=parseInt(document.getElementById('ttp-size').value,10)||12; var doc=await PDFLib.PDFDocument.create(); if(title) doc.setTitle(title); var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica); var titleFont=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold); var PW=595.28, PH=841.89, M=56; var maxW=PW-2*M; var lineH=fontSize*1.45;
+          function wrapLine(line, f, sz){ if(!line) return ['']; var words=line.split(/\s+/); var lines=[]; var cur=''; words.forEach(function(w){ var test=cur?cur+' '+w:w; if(f.widthOfTextAtSize(test,sz)<=maxW){ cur=test; } else { if(cur) lines.push(cur); // break very long words
+            while(f.widthOfTextAtSize(w,sz)>maxW){ var cut=w.length-1; while(cut>1&&f.widthOfTextAtSize(w.slice(0,cut),sz)>maxW) cut--; lines.push(w.slice(0,cut)); w=w.slice(cut); } cur=w; } }); if(cur||!lines.length) lines.push(cur); return lines; }
+          var allLines=[]; if(title){ allLines.push({text:title,font:titleFont,size:fontSize+6,after:lineH*0.6}); } text.replace(/\r\n/g,'\n').split('\n').forEach(function(para){ if(para.trim()===''){ allLines.push({text:'',font:font,size:fontSize,after:lineH*0.4}); } else { wrapLine(para,font,fontSize).forEach(function(l){ allLines.push({text:l,font:font,size:fontSize,after:0}); }); } });
+          var page=doc.addPage([PW,PH]); var y=PH-M; allLines.forEach(function(item){ var need=item.size+(item.after||0)+2; if(y-need<M){ page=doc.addPage([PW,PH]); y=PH-M; } if(item.text){ page.drawText(item.text,{x:M,y:y-item.size,size:item.size,font:item.font,color:PDFLib.rgb(0.1,0.1,0.12)}); } y-=(lineH+(item.after||0)); if(item.size>fontSize) y-=4; });
+          var bytes=await doc.save(); finish('texttopdf',bytes,(title?title.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'text-document':'text-document')+'.pdf','Created a '+doc.getPageCount()+'-page PDF from your text ('+fmtBytes(bytes.length)+').'); }); });
+
+        /* METADATA */
+        function metaRows(doc){ function d(v){return v?String(v):'(none)';} function dt(v){ if(!v) return '(none)'; try{return v.toLocaleString();}catch(e){return String(v);} } return [['Title',d(doc.getTitle())],['Author',d(doc.getAuthor())],['Subject',d(doc.getSubject())],['Keywords',d(doc.getKeywords())],['Creator (software)',d(doc.getCreator())],['Producer',d(doc.getProducer())],['Created',dt(doc.getCreationDate())],['Modified',dt(doc.getModificationDate())],['Pages',String(doc.getPageCount())]]; }
+        function renderMetaTable(el,rows,caption){ el.innerHTML=''; if(caption){ var p=document.createElement('p'); p.style.cssText='font-weight:700;margin:16px 0 0;'; p.textContent=caption; el.appendChild(p); } var t=document.createElement('table'); t.className='meta-table'; rows.forEach(function(r){ var tr=document.createElement('tr'); var th=document.createElement('th'); th.textContent=r[0]; var td=document.createElement('td'); td.textContent=r[1]; tr.appendChild(th); tr.appendChild(td); t.appendChild(tr); }); el.appendChild(t); }
+        setupDrop('metadata',{onFiles:async function(files){ var view=document.getElementById('meta-view'); if(!files.length){view.innerHTML='';return;} try{ var doc=await loadPdf(files[0]); renderMetaTable(view,metaRows(doc),'What this PDF currently carries:'); }catch(e){ view.innerHTML=''; setStatus('metadata','Could not read this PDF — it may be encrypted or damaged.','err'); } }});
+        document.getElementById('run-metadata').addEventListener('click',function(){ runTool('metadata',async function(){ var file=needFiles('metadata',1,'a PDF')[0]; var doc=await loadPdf(file); doc.setTitle(''); doc.setAuthor(''); doc.setSubject(''); doc.setKeywords([]); doc.setCreator(''); doc.setProducer(''); var bytes=await doc.save(); var check=await PDFLib.PDFDocument.load(bytes); renderMetaTable(document.getElementById('meta-view'),metaRows(check),'After cleaning (read back from the new file):'); finish('metadata',bytes,baseName(file.name)+'-clean.pdf','Metadata cleared — title, author, subject, keywords, and creator are now empty. Like any editor, the library that saved the new file stamps its own name as producer and refreshes the modified date; the read-back table above shows exactly what the cleaned file carries.'); }); });
+      })();
+    </script>
+  </body>
+</html>
