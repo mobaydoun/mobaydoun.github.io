@@ -1,14 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta name="google-adsense-account" content="ca-pub-2508347924058608">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2508347924058608" crossorigin="anonymous"></script>
-    
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Free PDF Tools Online - No Upload, No Signup. Merge PDF, Split PDF, Compress PDF, Rotate PDF, Delete Pages, PDF to Images, Extract Text, Watermark PDF and more. 100% free, files never leave your device." />
-    <meta name="keywords" content="free pdf tools, merge pdf, split pdf, compress pdf, rotate pdf, delete pages from pdf, pdf to images, pdf to png, extract text from pdf, pdf to text, text to pdf, watermark pdf, jpg to pdf, images to pdf, add page numbers to pdf" />
+    <meta name="description" content="Free PDF Tools Online - No Upload, No Signup. Merge PDF, Split PDF, Compress PDF, Rotate PDF, Delete Pages, PDF to Images, Extract Text, Watermark PDF, QR Code Generator and more. 100% free, files never leave your device." />
+    <meta name="keywords" content="free pdf tools, merge pdf, split pdf, compress pdf, rotate pdf, delete pages from pdf, pdf to images, pdf to png, extract text from pdf, pdf to text, text to pdf, watermark pdf, jpg to pdf, images to pdf, add page numbers to pdf, qr code generator, create qr code, free qr code generator, qr code maker" />
     <link rel="icon" href="data:," />
     <title>Free PDF Tools Online - No Upload, No Signup | Merge, Split, Compress PDF Free</title>
     <style>
@@ -116,15 +113,24 @@
       .lib-error { display:none; background:var(--accent-soft); border:1px solid var(--accent); color:var(--ink); border-radius:var(--radius); padding:14px 16px; margin-bottom:16px; font-size:.95rem; }
       .quick-nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0 4px; font-size:.88rem; }
       .quick-nav a { background:var(--surface); border:1px solid var(--line); padding:6px 11px; border-radius:999px; text-decoration:none; color:var(--ink); font-weight:600; }
+      input[type="color"] { width:100%; height:48px; padding:4px; background:var(--surface); border:1.5px solid var(--line); border-radius:10px; cursor:pointer; }
+      input[type="color"]:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+      .color-val { font-weight:400; color:var(--ink-2); font-size:.83rem; font-variant-numeric:tabular-nums; }
+      .qr-preview-wrap { margin-top:20px; text-align:center; }
+      .qr-preview-wrap .qr-label { font-weight:600; font-size:.9rem; margin-bottom:10px; }
+      #qr-canvas { display:block; margin:0 auto; max-width:280px; width:auto; height:auto; max-height:280px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+      .qr-empty { color:var(--ink-2); font-size:.92rem; margin-top:14px; }
     </style>
-  </head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2508347924058608" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-2508347924058608">
+</head>
   <body>
     <div class="wrap">
       <header class="top">
         <h1><span class="red">Free PDF Tools</span> Online — No Upload, No Signup</h1>
-        <p class="lede">Free PDF tools online to <strong>merge PDF, split PDF, compress PDF, rotate PDF, delete pages from PDF, convert PDF to images, extract text from PDF, add a watermark, add page numbers, convert images to PDF and text to PDF</strong> — all in your browser. No file upload, no account, no software to install. Pick a tool below, add your file, and download the result in seconds.</p>
+        <p class="lede">Free PDF tools online to <strong>merge PDF, split PDF, compress PDF, rotate PDF, delete pages from PDF, convert PDF to images, extract text from PDF, add a watermark, add page numbers, convert images to PDF, text to PDF and generate QR codes</strong> — all in your browser. No file upload, no account, no software to install. Pick a tool below, add your file, and download the result in seconds.</p>
         <nav class="quick-nav" aria-label="Popular tools">
-          <a href="#tool-merge">Merge PDF</a><a href="#tool-split">Split PDF</a><a href="#tool-compress">Compress PDF</a><a href="#tool-deletepages">Delete Pages</a><a href="#tool-pdftoimages">PDF to Images</a><a href="#tool-extracttext">PDF to Text</a><a href="#faq">FAQ</a>
+          <a href="#tool-merge">Merge PDF</a><a href="#tool-split">Split PDF</a><a href="#tool-compress">Compress PDF</a><a href="#tool-deletepages">Delete Pages</a><a href="#tool-pdftoimages">PDF to Images</a><a href="#tool-extracttext">PDF to Text</a><a href="#tool-qrcode">QR Code Generator</a><a href="#faq">FAQ</a>
         </nav>
       </header>
 
@@ -154,6 +160,7 @@
         <button class="tool-btn" data-tool="extracttext" type="button">Extract Text<small>Pull text out of a PDF as .txt</small></button>
         <button class="tool-btn" data-tool="texttopdf" type="button">Text to PDF<small>Type or paste text, download as PDF</small></button>
         <button class="tool-btn" data-tool="metadata" type="button">Remove Metadata<small>See and strip title, author, and more</small></button>
+        <button class="tool-btn" data-tool="qrcode" type="button">QR Code Generator<small>Create a QR code from a link or text — free, no expiry</small></button>
       </nav>
 
       <!-- MERGE -->
@@ -282,6 +289,22 @@
         <button class="run" id="run-metadata" type="button">Remove Metadata &amp; Download</button><div class="status" id="status-metadata" role="status"></div><button class="again" id="again-metadata" type="button" hidden>Download again</button>
       </section>
 
+      <!-- QR CODE GENERATOR -->
+      <section class="panel" id="panel-qrcode">
+        <h2 id="tool-qrcode">QR Code Generator — Create a QR Code Free</h2>
+        <p class="sub">Type a website link or any text, pick your colours and size, and download a QR code as a PNG. It is generated right here in your browser — nothing is uploaded, the code never expires, and there is no signup and no watermark.</p>
+        <div class="controls">
+          <div class="field"><label for="qr-text">Link or text for your QR code</label><input type="text" id="qr-text" placeholder="e.g. https://your-website.com" value="https://example.com" autocomplete="off" spellcheck="false" /><div class="hint">A website URL, Wi-Fi details, a phone number, or any text — whatever you type is encoded into the code.</div></div>
+          <div class="row-2">
+            <div class="field"><label for="qr-fg">QR code colour <span class="color-val" id="qr-fg-val">#000000</span></label><input type="color" id="qr-fg" value="#000000" /><div class="hint">The colour of the squares. Dark colours on a light background scan best.</div></div>
+            <div class="field"><label for="qr-bg">Background colour <span class="color-val" id="qr-bg-val">#ffffff</span></label><input type="color" id="qr-bg" value="#ffffff" /><div class="hint">The colour behind the squares. Keep it lighter than the code colour.</div></div>
+          </div>
+          <div class="field"><label for="qr-size">Size</label><select id="qr-size"><option value="256">Small — 256 × 256 px</option><option value="512" selected>Medium — 512 × 512 px (recommended)</option><option value="1024">Large — 1024 × 1024 px</option><option value="2048">Extra large — 2048 × 2048 px (print)</option></select><div class="hint">Larger sizes stay sharp when printed bigger. The preview below updates as you type.</div></div>
+        </div>
+        <div class="qr-preview-wrap"><div class="qr-label">Live preview</div><canvas id="qr-canvas" width="512" height="512" aria-label="QR code preview"></canvas><p class="qr-empty" id="qr-empty" hidden>Type a link or text above to see your QR code.</p></div>
+        <button class="run" id="run-qrcode" type="button">Download QR Code as PNG</button><div class="status" id="status-qrcode" role="status"></div>
+      </section>
+
       <div class="adbox">Ad placeholder — AdSense goes here after approval and signup</div>
 
       <!-- SEO: PER-TOOL DESCRIPTIONS -->
@@ -300,6 +323,7 @@
           <article><h3>PDF to Images — PDF to PNG</h3><p>Convert PDF to images by rendering each page of your PDF as a high-quality PNG image. Use PDF to PNG when you need a page as a picture for a presentation, website, social post, or document. Pick standard, high, or extra-high quality and download each page image.</p></article>
           <article><h3>Extract Text from PDF — PDF to Text</h3><p>Extract text from a PDF and download it as a plain text (.txt) file you can edit, search, or reuse anywhere. This PDF to text tool reads the real text stored in the PDF page by page. Scanned image-only PDFs may have little extractable text, since there is no text layer to read.</p></article>
           <article><h3>Text to PDF</h3><p>Text to PDF turns typed or pasted text into a clean, paginated PDF document with automatic line wrapping and page breaks. Use it for notes, letters, essays, and simple documents when you need a PDF without a word processor. Add an optional title, choose a text size, and download your PDF.</p></article>
+          <article><h3>QR Code Generator</h3><p>Use the QR Code Generator to create a QR code from any website link or piece of text, free with no signup. Pick your own foreground and background colours, choose a size up to 2048 × 2048 pixels for print, watch the live preview update as you type, and download the finished code as a PNG. Your QR code is generated in your browser, never expires, and carries no watermark.</p></article>
           <article><h3>Remove PDF Metadata</h3><p>Remove metadata from a PDF to strip hidden details like the document title, author name, subject, keywords, and the software that created it. First see exactly what your PDF currently carries, then download a cleaned copy. It is a simple privacy step before sharing a file publicly.</p></article>
         </div>
       </section>
@@ -314,6 +338,7 @@
         <div class="faq-item"><h3>How do I split a PDF?</h3><p>To split a PDF, open the <strong>Split PDF</strong> tool, choose your file, and type the pages you want to extract — for example <strong>1-3, 5, 8</strong> — then click <strong>Extract &amp; Download</strong>. To remove pages instead, use Delete Pages; to save pages as pictures, use PDF to Images.</p></div>
         <div class="faq-item"><h3>Is there a file size limit?</h3><p>There is no fixed file size limit set by this site, because files are processed on your own device rather than on a server. Very large PDFs — especially hundreds of pages or very large scans — are limited only by your device&rsquo;s memory and browser, and may take longer or struggle on older phones. If a very large file fails, try splitting it into smaller parts first.</p></div>
         <div class="faq-item"><h3>Do I need to install software or create an account?</h3><p>No. Free PDF Tools works entirely in your browser on phones, tablets, and computers — no download, no installation, no signup, and no email address required. Just open a tool, add your file, and download the result.</p></div>
+        <div class="faq-item"><h3>How do I create a QR code?</h3><p>Open the <strong>QR Code Generator</strong> tool, type a website link or any text, pick your colours and a size, and click <strong>Download QR Code as PNG</strong>. The preview updates live as you type. The code is created in your browser — nothing is uploaded — it never expires, and there is no signup or watermark.</p></div>
         <div class="faq-item"><h3>How do I convert a PDF to images or text?</h3><p>Use <strong>PDF to Images</strong> to convert each PDF page to a PNG image, or <strong>Extract Text</strong> to convert a PDF to text and download a .txt file. To go the other way, use <strong>Images to PDF</strong> for JPG and PNG files, or <strong>Text to PDF</strong> to create a PDF from typed text.</p></div>
       </section>
 
@@ -345,7 +370,7 @@
       <section class="card" id="terms" aria-labelledby="terms-heading">
         <h2 id="terms-heading">Terms of Use &amp; About Free PDF Tools</h2>
         <h3>About this site</h3>
-        <p><strong>Free PDF Tools</strong> is a free online collection of everyday PDF utilities — merge PDF, split PDF, compress PDF, rotate PDF, delete pages, PDF to images, extract text, text to PDF, images to PDF, watermark PDF, page numbers, and metadata removal. It was built so anyone can finish common PDF jobs quickly, for free, without uploading private documents to a stranger&rsquo;s server and without creating an account.</p>
+        <p><strong>Free PDF Tools</strong> is a free online collection of everyday PDF utilities — merge PDF, split PDF, compress PDF, rotate PDF, delete pages, PDF to images, extract text, text to PDF, images to PDF, watermark PDF, page numbers, metadata removal, and a QR code generator. It was built so anyone can finish common PDF jobs quickly, for free, without uploading private documents to a stranger&rsquo;s server and without creating an account.</p>
         <h3>How the service works</h3>
         <p>All tools run <strong>locally in your browser</strong>. There is no file-processing server: your files never leave your device, we cannot view them, and we keep no copies. Because processing uses your device&rsquo;s resources, results and speed depend on your device and browser.</p>
         <h3>Acceptable use</h3>
@@ -355,7 +380,7 @@
         <h3>File size and availability</h3>
         <p>There is no site-imposed file size limit, but very large files are limited by your device&rsquo;s memory and may fail in the browser. The site may change, add, or remove tools at any time, and availability is not guaranteed.</p>
         <h3>Advertising and third parties</h3>
-        <p>This version shows ad placeholders only and contains no real advertising code, no publisher ID, and no signup. Links to the open-source libraries we use (pdf-lib and PDF.js) point to their official project pages and are governed by those projects&rsquo; own terms and licenses, listed below.</p>
+        <p>This version shows ad placeholders only and contains no real advertising code, no publisher ID, and no signup. Links to the open-source libraries we use (pdf-lib, PDF.js, and qrcode) point to their official project pages and are governed by those projects&rsquo; own terms and licenses, listed below.</p>
         <h3>Changes to these terms</h3>
         <p>These terms may be updated as the site evolves; the version posted on this page is the version that applies. Continued use of the site after an update means you accept the updated terms.</p>
       </section>
@@ -364,7 +389,8 @@
         <h2>Open-source licenses</h2>
         <p><strong>pdf-lib</strong> — PDF creation and editing library, used under the <strong>MIT License</strong>. Copyright &copy; 2019 Dylan Woo (Hopding) and contributors. <a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener">github.com/Hopding/pdf-lib</a></p>
         <p><strong>PDF.js</strong> — PDF renderer used for page previews, PDF to Images, and Extract Text, used under the <strong>Apache License, Version 2.0</strong>. Copyright &copy; Mozilla and PDF.js contributors. <a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener">github.com/mozilla/pdf.js</a></p>
-        <p>Both libraries are loaded from public CDNs at page-open time; your PDF files themselves are never sent anywhere, as described in the Privacy Policy above.</p>
+        <p><strong>qrcode</strong> — QR code generation library used by the QR Code Generator, used under the <strong>MIT License</strong>. Copyright &copy; 2012 Ryan Day and contributors. <a href="https://github.com/soldair/node-qrcode" target="_blank" rel="noopener">github.com/soldair/node-qrcode</a></p>
+        <p>These libraries are loaded from public CDNs at page-open time; your PDF files and the text you turn into QR codes are never sent anywhere, as described in the Privacy Policy above.</p>
       </section>
 
       <footer>
@@ -375,6 +401,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
     <script>
       (function () {
         'use strict';
@@ -399,7 +426,7 @@
         function activateTool(tool){ var btns=picker.querySelectorAll('.tool-btn'); for(var i=0;i<btns.length;i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-tool')===tool); var panels=document.querySelectorAll('.panel'); for(var j=0;j<panels.length;j++) panels[j].classList.toggle('active', panels[j].id==='panel-'+tool); }
         // Hash links like #tool-merge map to panels
         document.querySelectorAll('a[href^="#tool-"]').forEach(function(a){ a.addEventListener('click',function(){ var id=a.getAttribute('href').slice(6); // after #tool-
-          var map={merge:'merge',split:'split',compress:'compress',deletepages:'deletepages',pdftoimages:'pdftoimages',extracttext:'extracttext'}; if(map[id]) activateTool(map[id]); }); });
+          var map={merge:'merge',split:'split',compress:'compress',deletepages:'deletepages',pdftoimages:'pdftoimages',extracttext:'extracttext',qrcode:'qrcode'}; if(map[id]) activateTool(map[id]); }); });
 
         var state={};
         function setupDrop(id, opts){ opts=opts||{}; var dz=document.getElementById('dz-'+id); if(!dz){ state[id]={files:[]}; return state[id]; } var input=dz.querySelector('input[type="file"]'); var listEl=document.getElementById('files-'+id); var entry={files:[]}; state[id]=entry; function handle(fileList){ var files=Array.prototype.slice.call(fileList||[]); if(!opts.multiple) files=files.slice(0,1); entry.files=files; if(listEl){ listEl.innerHTML=''; files.forEach(function(f){ var div=document.createElement('div'); div.className='fileitem'; var nm=document.createElement('span'); nm.className='fname'; nm.textContent=f.name; var mt=document.createElement('span'); mt.className='fmeta'; mt.textContent=fmtBytes(f.size); div.appendChild(nm); div.appendChild(mt); listEl.appendChild(div); }); } var pv=document.getElementById('preview-'+id); if(pv){ if(files.length) renderPreview(files[0],pv); else pv.style.display='none'; } var info=document.getElementById('pdfinfo-'+id); if(info){ if(files.length) showPdfInfo(files[0],info); else info.textContent=''; } setStatus(id,'',''); var again=document.getElementById('again-'+id); if(again) again.hidden=true; if(opts.onFiles) opts.onFiles(files); } input.addEventListener('change',function(){ handle(input.files); }); ['dragenter','dragover'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); dz.classList.add('drag'); }); }); ['dragleave','drop'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); dz.classList.remove('drag'); }); }); dz.addEventListener('drop',function(e){ handle(e.dataTransfer.files); }); return entry; }
@@ -464,6 +491,55 @@
         function renderMetaTable(el,rows,caption){ el.innerHTML=''; if(caption){ var p=document.createElement('p'); p.style.cssText='font-weight:700;margin:16px 0 0;'; p.textContent=caption; el.appendChild(p); } var t=document.createElement('table'); t.className='meta-table'; rows.forEach(function(r){ var tr=document.createElement('tr'); var th=document.createElement('th'); th.textContent=r[0]; var td=document.createElement('td'); td.textContent=r[1]; tr.appendChild(th); tr.appendChild(td); t.appendChild(tr); }); el.appendChild(t); }
         setupDrop('metadata',{onFiles:async function(files){ var view=document.getElementById('meta-view'); if(!files.length){view.innerHTML='';return;} try{ var doc=await loadPdf(files[0]); renderMetaTable(view,metaRows(doc),'What this PDF currently carries:'); }catch(e){ view.innerHTML=''; setStatus('metadata','Could not read this PDF — it may be encrypted or damaged.','err'); } }});
         document.getElementById('run-metadata').addEventListener('click',function(){ runTool('metadata',async function(){ var file=needFiles('metadata',1,'a PDF')[0]; var doc=await loadPdf(file); doc.setTitle(''); doc.setAuthor(''); doc.setSubject(''); doc.setKeywords([]); doc.setCreator(''); doc.setProducer(''); var bytes=await doc.save(); var check=await PDFLib.PDFDocument.load(bytes); renderMetaTable(document.getElementById('meta-view'),metaRows(check),'After cleaning (read back from the new file):'); finish('metadata',bytes,baseName(file.name)+'-clean.pdf','Metadata cleared — title, author, subject, keywords, and creator are now empty. Like any editor, the library that saved the new file stamps its own name as producer and refreshes the modified date; the read-back table above shows exactly what the cleaned file carries.'); }); });
+
+        /* QR CODE GENERATOR */
+        (function(){
+          var qrText=document.getElementById('qr-text');
+          var qrFg=document.getElementById('qr-fg');
+          var qrBg=document.getElementById('qr-bg');
+          var qrSize=document.getElementById('qr-size');
+          var qrCanvas=document.getElementById('qr-canvas');
+          var qrEmpty=document.getElementById('qr-empty');
+          if(!qrText||!qrCanvas) return;
+          function qrOpts(size){ return { width:size, margin:2, errorCorrectionLevel:'M', color:{ dark:qrFg.value, light:qrBg.value } }; }
+          function renderQR(){
+            document.getElementById('qr-fg-val').textContent=qrFg.value;
+            document.getElementById('qr-bg-val').textContent=qrBg.value;
+            var text=qrText.value;
+            if(!window.QRCode){ setStatus('qrcode','The QR code library did not load — check your connection and reload the page.','err'); return; }
+            if(!text.trim()){ var ctx=qrCanvas.getContext('2d'); ctx.clearRect(0,0,qrCanvas.width,qrCanvas.height); qrCanvas.style.display='none'; qrEmpty.hidden=false; setStatus('qrcode','',''); return; }
+            qrEmpty.hidden=true; qrCanvas.style.display='block';
+            window.QRCode.toCanvas(qrCanvas, text, qrOpts(parseInt(qrSize.value,10)||512), function(err){
+              if(err){ setStatus('qrcode','That text is too long to fit in a single QR code — try shortening it.','err'); return; }
+              if(qrFg.value.toLowerCase()===qrBg.value.toLowerCase()){ setStatus('qrcode','Your code and background colours are the same, so the code will not scan — pick two different colours.','err'); return; }
+              setStatus('qrcode','','');
+            });
+          }
+          ['input','change'].forEach(function(ev){
+            qrText.addEventListener(ev,renderQR);
+            qrFg.addEventListener(ev,renderQR);
+            qrBg.addEventListener(ev,renderQR);
+            qrSize.addEventListener(ev,renderQR);
+          });
+          renderQR();
+          document.getElementById('run-qrcode').addEventListener('click',function(){
+            var btn=document.getElementById('run-qrcode'); btn.disabled=true;
+            try{
+              if(!window.QRCode) throw new Error('The QR code library did not load — check your connection and reload the page.');
+              var text=qrText.value;
+              if(!text.trim()) throw new Error('Type a link or some text first.');
+              if(qrFg.value.toLowerCase()===qrBg.value.toLowerCase()) throw new Error('Your code and background colours are the same, so the code will not scan — pick two different colours.');
+              var size=parseInt(qrSize.value,10)||512;
+              var off=document.createElement('canvas');
+              window.QRCode.toCanvas(off, text, qrOpts(size), function(err){
+                btn.disabled=false;
+                if(err){ setStatus('qrcode','Something went wrong: That text is too long to fit in a single QR code — try shortening it.','err'); return; }
+                if(off.toBlob){ off.toBlob(function(blob){ if(!blob){ setStatus('qrcode','Something went wrong: could not create the PNG file.','err'); return; } saveBlob(blob,'qrcode.png'); setStatus('qrcode','Your QR code ('+size+' × '+size+' px) has downloaded as a PNG. It never expires and has no watermark.','ok'); },'image/png'); }
+                else { var a=document.createElement('a'); a.href=off.toDataURL('image/png'); a.download='qrcode.png'; document.body.appendChild(a); a.click(); a.remove(); setStatus('qrcode','Your QR code ('+size+' × '+size+' px) has downloaded as a PNG. It never expires and has no watermark.','ok'); }
+              });
+            }catch(err){ btn.disabled=false; setStatus('qrcode','Something went wrong: '+(err&&err.message?err.message:err),'err'); }
+          });
+        })();
       })();
     </script>
   </body>
